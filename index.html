@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Rewards | Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #050505; color: #EAB308; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .glass-card { background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(234, 179, 8, 0.2); border-radius: 20px; }
+        .nav-btn { color: #888; transition: 0.3s; }
+        .nav-btn.active { color: #EAB308; }
+        .mission-row { border-bottom: 1px solid rgba(234, 179, 8, 0.1); }
+    </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen flex flex-col">
+
+    <div class="p-6 flex justify-between items-center">
+        <div>
+            <p class="text-xs uppercase tracking-widest text-gray-500">Welcome, CEO</p>
+            <h1 class="text-xl font-bold italic">ZENITH ELITE</h1>
+        </div>
+        <div class="glass-card px-4 py-2">
+            <span class="text-xs text-gray-400">💎</span> <span id="balance">1,250</span>
+        </div>
+    </div>
+
+    <div id="content" class="flex-grow p-4">
+        <div id="missions-page">
+            <h2 class="text-lg font-bold mb-4">Available Missions</h2>
+            <div class="glass-card p-2">
+                <div class="mission-row p-4 flex justify-between items-center">
+                    <div>
+                        <p class="font-bold text-sm">Follow on TikTok</p>
+                        <p class="text-xs text-gray-500">+100 Z-Gems</p>
+                    </div>
+                    <button onclick="claim(100)" class="bg-yellow-600 text-black text-xs px-4 py-2 rounded-full font-bold">START</button>
+                </div>
+                <div class="mission-row p-4 flex justify-between items-center border-none">
+                    <div>
+                        <p class="font-bold text-sm">Join Telegram Alpha</p>
+                        <p class="text-xs text-gray-400">+250 Z-Gems</p>
+                    </div>
+                    <button onclick="claim(250)" class="bg-yellow-600 text-black text-xs px-4 py-2 rounded-full font-bold">START</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="finance-page" class="hidden">
+            <h2 class="text-lg font-bold mb-4">Wallet & Payouts</h2>
+            <div class="glass-card p-6 text-center">
+                <p class="text-sm text-gray-400 mb-2">Withdrawable Balance</p>
+                <p class="text-3xl font-bold mb-6">UGX 0.00</p>
+                <input type="number" placeholder="Enter MoMo Number" class="w-full bg-black border border-yellow-900 rounded p-3 mb-4 text-sm text-yellow-500">
+                <button class="w-full bg-gray-800 text-gray-500 py-3 rounded-xl font-bold cursor-not-allowed">WITHDRAW (Min 50k)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card m-4 p-4 flex justify-around items-center">
+        <button onclick="showPage('missions')" id="m-btn" class="nav-btn active flex flex-col items-center">
+            <i class="fas fa-rocket text-xl"></i>
+            <span class="text-[10px] mt-1">Missions</span>
+        </button>
+        <button onclick="showPage('finance')" id="f-btn" class="nav-btn flex flex-col items-center">
+            <i class="fas fa-wallet text-xl"></i>
+            <span class="text-[10px] mt-1">Finance</span>
+        </button>
+    </div>
+
+    <script>
+        function showPage(page) {
+            document.getElementById('missions-page').classList.add('hidden');
+            document.getElementById('finance-page').classList.add('hidden');
+            document.getElementById('m-btn').classList.remove('active');
+            document.getElementById('f-btn').classList.remove('active');
+
+            if(page === 'missions') {
+                document.getElementById('missions-page').classList.remove('hidden');
+                document.getElementById('m-btn').classList.add('active');
+            } else {
+                document.getElementById('finance-page').classList.remove('hidden');
+                document.getElementById('f-btn').classList.add('active');
+            }
+        }
+
+        function claim(amt) {
+            let current = parseInt(document.getElementById('balance').innerText.replace(',',''));
+            document.getElementById('balance').innerText = (current + amt).toLocaleString();
+            alert("Mission started! Gems pending verification.");
+        }
+    </script>
+</body>
+</html>
